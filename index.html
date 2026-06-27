@@ -1,0 +1,695 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AESTHIME // Premium Anime Streetwear & Brand Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Space Grotesk & Syne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght=300;400;500;600;700&family=Syne:wght=700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0A0A0A',
+                            gray: '#1A1A1A',
+                            lightgray: '#262626',
+                            accent: '#E53E3E', // subtle crimson red accents
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E53E3E;
+        }
+        .glossy-card {
+            background: linear-gradient(135deg, rgba(26,26,26,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glossy-card:hover {
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            transform: translateY(-5px);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .japanese-sub {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        .animate-scroll { animation: scroll 40s linear infinite; }
+        @keyframes fade-in-left { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .animate-fade-in-left { animation: fade-in-left 0.3s ease-out; }
+    </style>
+</head>
+<body class="bg-[#050505] text-white font-sans overflow-x-hidden">
+
+    <div id="root" class="min-h-screen flex flex-col justify-between">
+        
+        <!-- NOTIFICATION TOAST -->
+        <div id="toast" class="fixed top-8 right-8 z-50 bg-black border border-neutral-800 text-white px-6 py-4 rounded-none shadow-2xl flex items-center space-x-3 animate-fade-in-left" style="display:none;">
+            <div class="w-2 h-2 rounded-full bg-brand-accent" style="animation: 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+            <span class="font-mono text-xs tracking-widest"></span>
+        </div>
+
+        <!-- LUXURY ANNOUNCEMENT BAR -->
+        <div class="bg-black border-b border-neutral-900 py-2.5 px-4 text-center overflow-hidden">
+            <div class="flex justify-center items-center space-x-8 text-[10px] tracking-[0.2em] font-medium text-neutral-400 animate-scroll">
+                <span class="flex items-center"><i class="fa-solid fa-cube mr-2 text-brand-accent"></i> PRE-ORDERS SHIPPED IN PREMIUM BOXES</span>
+                <span class="hidden md:inline text-neutral-600">|</span>
+                <span class="hidden md:inline flex items-center"><i class="fa-solid fa-certificate mr-2"></i> OFFICIALLY COMMITTED TO EXCLUSIVITY</span>
+                <span class="hidden md:inline text-neutral-600">|</span>
+                <span class="flex items-center"><i class="fa-solid fa-truck-fast mr-2"></i> FREE DELIVERIES INSIDE INDIA</span>
+            </div>
+        </div>
+
+        <!-- COUTURIAL NAVIGATION HEADER -->
+        <header class="sticky top-0 z-40 bg-[#050505]/95 backdrop-blur-md border-b border-neutral-900 px-6 lg:px-16 py-5">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                
+                <!-- Logo -->
+                <div class="flex items-baseline space-x-2 cursor-pointer" onclick="setCategory('wearable', 'all')">
+                    <span class="font-syne text-2xl lg:text-3xl font-extrabold tracking-tighter text-white">AESTHIME</span>
+                    <span class="text-[9px] font-mono tracking-widest text-brand-accent border border-brand-accent/30 px-1.5 py-0.5">TOKYO // STREETS</span>
+                </div>
+
+                <!-- Center Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-10 text-xs tracking-[0.25em] font-bold text-neutral-300">
+                    
+                    <div class="relative group">
+                        <button onclick="setCategory('wearable', 'all')" class="hover:text-white transition uppercase flex items-center space-x-1" id="wearableBtn">
+                            <span>WEARABLE</span>
+                            <i class="fa-solid fa-chevron-down text-[8px] ml-1"></i>
+                        </button>
+                        
+                        <!-- Hover sub-dropdown -->
+                        <div class="absolute top-full left-0 mt-3 w-44 bg-black border border-neutral-900 shadow-2xl hidden group-hover:block z-50 py-2">
+                            <button onclick="setCategory('wearable', 'all')" class="block w-full text-left px-5 py-2.5 text-[10px] font-mono tracking-widest hover:text-brand-accent hover:bg-neutral-950 text-neutral-400 transition">ALL WEARABLES</button>
+                            <button onclick="setCategory('wearable', 'tops')" class="block w-full text-left px-5 py-2.5 text-[10px] font-mono tracking-widest hover:text-brand-accent hover:bg-neutral-950 text-neutral-400 transition">TOPS (15 DROPS)</button>
+                            <button onclick="setCategory('wearable', 'pants')" class="block w-full text-left px-5 py-2.5 text-[10px] font-mono tracking-widest hover:text-brand-accent hover:bg-neutral-950 text-neutral-400 transition">PANTS (5 DROPS)</button>
+                        </div>
+                    </div>
+
+                    <button onclick="setCategory('perfume', 'all')" class="hover:text-white transition uppercase" id="perfumeBtn">PERFUME</button>
+                    
+                    <button onclick="setCategory('signature', 'all')" class="hover:text-white transition uppercase" id="signatureBtn">SIGNATURE CHOICE</button>
+                    
+                    <button onclick="toggleContact()" class="hover:text-white text-brand-accent transition uppercase flex items-center">CONTACT US</button>
+                </nav>
+
+                <!-- Utility Actions -->
+                <div class="flex items-center space-x-6">
+                    <button onclick="toggleContact()" class="lg:hidden text-neutral-400 hover:text-white text-xs tracking-wider">
+                        <i class="fa-solid fa-headset text-lg"></i>
+                    </button>
+                    <button onclick="toggleCart()" class="relative p-2 text-neutral-300 hover:text-white transition">
+                        <i class="fa-solid fa-bag-shopping text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-brand-accent text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center" id="cartCount" style="display:none;">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- EXCLUSIVE SEARCH BAR -->
+        <div class="bg-black border-b border-neutral-900 px-6 lg:px-16 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-center">
+                <div class="relative w-full max-w-xl flex items-center bg-[#050505] border border-neutral-800 px-4 py-2.5">
+                    <i class="fa-solid fa-magnifying-glass text-neutral-500 mr-3 text-sm"></i>
+                    <input id="searchInput" type="text" placeholder="SEARCH HIGH-CONCEPT FITS OR SCENTS..." class="bg-transparent text-white placeholder-neutral-600 focus:outline-none w-full text-xs font-mono tracking-widest uppercase" />
+                    <button class="text-neutral-500 hover:text-white ml-2 transition" onclick="document.getElementById('searchInput').value=''; renderProducts();">
+                        <i class="fa-solid fa-xmark text-sm" id="clearSearchBtn" style="display:none;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN PAGE LAYOUT -->
+        <main class="flex-grow">
+            <div>
+                <!-- CINEMATIC HERO BANNER -->
+                <section class="relative min-h-[75vh] flex items-center justify-center bg-black overflow-hidden border-b border-neutral-900">
+                    <div class="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#111_1px,transparent_1px),linear-gradient(to_bottom,#111_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black"></div>
+                    
+                    <!-- Japanese Vertical Typography Design -->
+                    <div class="absolute left-6 lg:left-12 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-center space-y-4">
+                        <span class="text-neutral-700 uppercase tracking-[0.5em] font-mono text-[10px] transform -rotate-90 origin-center my-8">AUTUMN WINTER 2026</span>
+                        <div class="w-px h-24 bg-neutral-800"></div>
+                        <span class="text-brand-accent text-sm tracking-[0.4em] font-bold japanese-sub">極限のストリートウェア</span>
+                    </div>
+
+                    <div class="absolute right-6 lg:right-12 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-center space-y-4">
+                        <span class="text-brand-accent text-sm tracking-[0.4em] font-bold japanese-sub">限定コレクション</span>
+                        <div class="w-px h-24 bg-neutral-800"></div>
+                        <span class="text-neutral-700 uppercase tracking-[0.5em] font-mono text-[10px] transform rotate-90 origin-center my-8">EXCLUSIVITY COMMITTED</span>
+                    </div>
+
+                    <!-- Hero Content -->
+                    <div class="relative max-w-5xl mx-auto px-6 text-center z-10 py-16">
+                        <div class="inline-block border border-brand-accent/50 bg-brand-accent/5 px-4 py-1.5 mb-6">
+                            <span class="text-[10px] tracking-[0.3em] font-bold text-brand-accent">PREMIUM ANIME STREETWEAR PORTAL</span>
+                        </div>
+                        <h1 class="font-syne text-5xl md:text-8xl font-black tracking-tight leading-none mb-6 text-gradient">
+                            NOT FOR THE<br />ORDINARY.
+                        </h1>
+                        <p class="max-w-xl mx-auto text-neutral-400 text-sm md:text-base tracking-wide leading-relaxed mb-10 font-light">
+                            Elevated silhouettes, Japanese subculture integration, and ultra-heavy structural knits. Meticulously tailored for collectors who require premium luxury drops over mass-produced garments.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                            <a href="#catalog" class="w-full sm:w-auto bg-white text-black text-xs font-mono font-bold tracking-[0.2em] px-8 py-4 hover:bg-neutral-200 transition-all text-center">
+                                EXPLORE DROPS
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Floating Stats -->
+                    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-full max-w-4xl px-6 hidden lg:grid grid-cols-3 gap-8 text-center">
+                        <div class="bg-neutral-950/50 backdrop-blur-sm p-4 border border-neutral-900">
+                            <p class="text-xl font-bold font-syne text-white">240 GSM</p>
+                            <p class="text-[9px] tracking-widest text-neutral-500 uppercase mt-1">French Terry Heavyweights</p>
+                        </div>
+                        <div class="bg-neutral-950/50 backdrop-blur-sm p-4 border border-neutral-900">
+                            <p class="text-xl font-bold font-syne text-white">100% EXCLUSIVE</p>
+                            <p class="text-[9px] tracking-widest text-neutral-500 uppercase mt-1">Never Mass Produced</p>
+                        </div>
+                        <div class="bg-neutral-950/50 backdrop-blur-sm p-4 border border-neutral-900">
+                            <p class="text-xl font-bold font-syne text-white">PREMIUM BOXED</p>
+                            <p class="text-[9px] tracking-widest text-neutral-500 uppercase mt-1">Luxury Gifting Packaging</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STOREFRONT MAIN CATALOG -->
+                <section id="catalog" class="max-w-7xl mx-auto px-6 lg:px-12 py-20">
+                    
+                    <!-- Filters Bar -->
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-end border-b border-neutral-900 pb-8 mb-12 gap-6">
+                        <div>
+                            <h2 class="font-syne text-3xl font-extrabold tracking-tight mb-2 uppercase" id="categoryTitle">The Wearable Vault (All)</h2>
+                            <p class="text-neutral-500 text-xs tracking-wider uppercase" id="categoryDesc">Premium heavy-weight oversized garments</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setCategory('wearable', 'all')" class="px-5 py-2.5 text-[10px] font-mono tracking-widest border border-white bg-white text-black font-semibold" id="filter-wearable">WEARABLES</button>
+                            <button onclick="setCategory('perfume', 'all')" class="px-5 py-2.5 text-[10px] font-mono tracking-widest border border-neutral-900 hover:border-neutral-700 text-neutral-400" id="filter-perfume">PERFUMES</button>
+                            <button onclick="setCategory('signature', 'all')" class="px-5 py-2.5 text-[10px] font-mono tracking-widest border border-neutral-900 hover:border-neutral-700 text-neutral-400" id="filter-signature">SIGNATURE CHOICE</button>
+                        </div>
+                    </div>
+
+                    <!-- Sub-filters for wearables -->
+                    <div class="flex flex-wrap items-center space-x-3 mb-8 bg-[#0a0a0a] p-3 border border-neutral-900" id="subfilters" style="display:none;">
+                        <span class="text-[10px] font-mono text-neutral-500 tracking-widest uppercase ml-2 mr-4">FILTER CATEGORIES:</span>
+                        <button onclick="setCategory('wearable', 'all')" class="px-4 py-1.5 text-[10px] font-mono tracking-widest transition border border-brand-accent text-brand-accent bg-brand-accent/5" id="sub-all">ALL FITS</button>
+                        <button onclick="setCategory('wearable', 'tops')" class="px-4 py-1.5 text-[10px] font-mono tracking-widest transition border border-neutral-800 text-neutral-400 hover:border-neutral-600" id="sub-tops">TOPS (15)</button>
+                        <button onclick="setCategory('wearable', 'pants')" class="px-4 py-1.5 text-[10px] font-mono tracking-widest transition border border-neutral-800 text-neutral-400 hover:border-neutral-600" id="sub-pants">PANTS (5)</button>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </section>
+
+                <!-- SIGNATURE HERO SHOWCASE -->
+                <section class="bg-black py-20 border-y border-neutral-900 overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-5 relative">
+                            <div class="absolute top-4 left-4 z-10 bg-brand-accent text-white font-mono text-[9px] font-bold tracking-widest px-3 py-1">
+                                THE BRAND STATEMENT
+                            </div>
+                            <div class="aspect-[4/5] bg-neutral-900 overflow-hidden border border-neutral-800">
+                                <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=600&auto=format&fit=crop" alt="Signature Oversized Design Details" class="w-full h-full object-cover opacity-80" />
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 lg:pl-10">
+                            <div class="inline-block border border-brand-accent/30 bg-brand-accent/5 px-3 py-1 mb-4">
+                                <span class="text-[10px] tracking-widest font-mono text-brand-accent">SIGNATURE AESTHIME COLLECTION</span>
+                            </div>
+                            <h2 class="font-syne text-4xl lg:text-5xl font-extrabold tracking-tight mb-6">
+                                240 GSM HEAVYWEIGHT OVERSIZED FITS
+                            </h2>
+                            <p class="text-neutral-400 text-sm tracking-wide leading-relaxed mb-8">
+                                Each artifact in this series features ultra-stiff, luxury 240 GSM Premium double-weave cotton paired with deep-pigment graphic outputs. Box-cut profiles with structured shoulders provide a flawless premium streetwear silhouette that refuses to lose its form.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-6 mb-8 border-t border-neutral-900 pt-8">
+                                <div>
+                                    <h4 class="font-syne text-xs font-bold uppercase text-white mb-2">CUSTOM WHITE BOX PACKAGING</h4>
+                                    <p class="text-neutral-500 text-xs">Included as custom-tier standard. Protects graphic integrity during shipping.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-syne text-xs font-bold uppercase text-white mb-2">PIGMENT INFUSED GRAPHICS</h4>
+                                    <p class="text-neutral-500 text-xs">A3 specialized prints that bond with yarn fibers, resisting cracking and wash fades.</p>
+                                </div>
+                            </div>
+
+                            <button onclick="setCategory('signature', 'all')" class="bg-white text-black font-mono text-xs tracking-widest px-8 py-4 font-bold hover:bg-neutral-200 transition">
+                                BROWSE SIGNATURE DROPS
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- THE BRAND MANIFESTO -->
+                <section class="max-w-7xl mx-auto px-6 lg:px-12 py-24 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <span class="text-[10px] tracking-widest font-mono text-brand-accent uppercase block mb-4">OUR DESIGN ETHOS</span>
+                        <h2 class="font-syne text-3xl md:text-5xl font-extrabold uppercase mb-8 tracking-tight">
+                            BORN FROM CULTURE.<br />ENGINEERED FOR EXCLUSIVITY.
+                        </h2>
+                        <p class="text-neutral-400 text-sm md:text-base leading-relaxed font-light mb-12">
+                            Aesthime is not another standard Print-on-Demand storefront. We treat garment patterns, sizing matrices, and material selections as pieces of collectible art. We stand for heavy cotton grains, premium box containers, minimal Japanese aesthetics, and anime narrative arcs sewn into the fabric of real-life street fashion.
+                        </p>
+                        <div class="w-16 h-px bg-neutral-800 mx-auto"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-black border-t border-neutral-900 pt-16 pb-12 px-6 lg:px-16 text-xs text-neutral-400">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div class="space-y-4">
+                    <span class="font-syne text-xl font-bold tracking-tight text-white block">AESTHIME // アエスチム</span>
+                    <p class="text-neutral-500 leading-relaxed font-light">
+                        Premium Anime & Luxury Streetwear garments engineered to satisfy elevated lifestyles. Never normal. Completely exclusive.
+                    </p>
+                </div>
+                <div>
+                    <span class="font-bold text-white tracking-widest block mb-4 uppercase font-mono">CATEGORIES</span>
+                    <ul class="space-y-2 font-mono text-[11px] tracking-wider text-neutral-500">
+                        <li class="hover:text-white cursor-pointer" onclick="setCategory('signature', 'all')">Signature Choice (240 GSM)</li>
+                        <li class="hover:text-white cursor-pointer" onclick="setCategory('wearable', 'tops')">Oversized Tops</li>
+                        <li class="hover:text-white cursor-pointer" onclick="setCategory('wearable', 'pants')">Oversized Pants</li>
+                        <li class="hover:text-white cursor-pointer" onclick="setCategory('perfume', 'all')">Coffee Scented Perfumes</li>
+                        <li class="hover:text-white cursor-pointer text-brand-accent font-bold" onclick="toggleContact()">Official Contact Desk</li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="font-bold text-white tracking-widest block mb-4 uppercase font-mono">JOIN THE DROP LIST</span>
+                    <p class="text-neutral-500 mb-4">Subscribe to unlock drop dates of upcoming restricted fashion capsules.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="ENTER EMAIL" class="bg-neutral-900 border border-neutral-800 text-white p-2 text-[10px] tracking-widest font-mono focus:outline-none focus:border-white w-full" />
+                        <button class="bg-white text-black px-4 py-2 font-mono text-xs font-bold hover:bg-neutral-200 transition">GO</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto pt-8 border-t border-neutral-900 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-600 text-[10px] font-mono tracking-widest">
+                <span>&copy; 2026 AESTHIME INC. ALL BRAND RIGHTS RESERVED.</span>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-neutral-400">TERMS OF EXCLUSIVITY</a>
+                    <a href="#" class="hover:text-neutral-400" onclick="toggleContact();">CONTACT OFFICE</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- CONTACT US MODAL -->
+        <div id="contactModal" class="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-md flex items-center justify-center p-4" style="display:none;">
+            <div class="bg-[#0A0A0A] border border-neutral-800 w-full max-w-lg p-8 relative rounded-none shadow-2xl">
+                <button onclick="toggleContact()" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-2 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+                <div class="text-center mb-8">
+                    <div class="inline-block border border-brand-accent/50 bg-brand-accent/5 px-3 py-1 mb-3">
+                        <span class="text-[9px] tracking-[0.2em] font-mono text-brand-accent uppercase">OFFICIAL REVENUE STATIONS</span>
+                    </div>
+                    <h2 class="font-syne text-2xl lg:text-3xl font-extrabold uppercase tracking-tight">CONTACT DESK</h2>
+                    <p class="text-neutral-500 text-xs tracking-wider mt-1 uppercase font-mono">AESTHIME // BRAND DIVISION</p>
+                </div>
+                <div class="space-y-6 border-y border-neutral-900 py-6 my-6 text-xs font-mono tracking-wider text-neutral-300">
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-500">EMAIL SUPPORT:</span>
+                        <a href="mailto:help.aesthime@gmail.com" class="text-white hover:text-brand-accent underline transition font-bold">help.aesthime@gmail.com</a>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-500">HOTLINE / WHATSAPP:</span>
+                        <a href="https://wa.me/919427840066" target="_blank" class="text-brand-accent hover:underline transition font-bold">+91 9427840066</a>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-500">PRIMARY DISPATCH CENTER:</span>
+                        <span class="text-white font-bold">GUJARAT, INDIA</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-neutral-500">SUPPORT WINDOW:</span>
+                        <span class="text-white">10:00 AM - 7:00 PM IST</span>
+                    </div>
+                </div>
+                <button onclick="toggleContact()" class="w-full bg-white hover:bg-neutral-200 text-black font-mono text-xs font-bold tracking-widest py-3.5 transition uppercase text-center">
+                    RETURN TO VAULT
+                </button>
+            </div>
+        </div>
+
+        <!-- QUICK VIEW MODAL -->
+        <div id="quickViewModal" class="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-md flex items-center justify-center p-4" style="display:none;">
+            <div id="quickViewContent"></div>
+        </div>
+
+        <!-- CART DRAWER -->
+        <div class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end" id="cartOverlay" style="display:none;" onclick="if(event.target===this)toggleCart();">
+            <div class="bg-[#0A0A0A] border-l border-neutral-900 w-full max-w-md h-full flex flex-col justify-between p-6 lg:p-8" id="cartDrawer">
+                
+                <!-- Cart Header -->
+                <div class="flex justify-between items-center border-b border-neutral-900 pb-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="font-syne text-lg font-bold tracking-tight text-white uppercase">Your Bag</span>
+                        <span class="text-[10px] font-mono text-neutral-500" id="cartItemCount">(0 items)</span>
+                    </div>
+                    <button onclick="toggleCart()" class="text-neutral-400 hover:text-white font-mono text-xs tracking-widest uppercase flex items-center">
+                        <span>CLOSE</span> <i class="fa-solid fa-xmark ml-2"></i>
+                    </button>
+                </div>
+
+                <!-- Cart Content / Checkout Steps -->
+                <div id="cartContent" class="flex-grow overflow-y-auto py-6 space-y-4"></div>
+                <div id="checkoutContent" style="display:none;" class="flex-grow flex flex-col justify-between py-6"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Vanilla JavaScript (No React/Babel) -->
+    <script>
+        'use strict';
+
+        const PRODUCTS = [
+            { id: 'aes-01', title: 'SHINIGAMI SHADOW', type: 'top', collection: 'Signature 240 GSM Collection', baseGarment: 'Oversized 240 GSM Premium', printType: 'A3 Print', packaging: 'Premium Custom Box', price: 1499, badge: 'BESTSELLER', isOversized: true, image: 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=600&auto=format&fit=crop', inspiration: 'Inspired by traditional Japanese folklore of death gods merged with techwear aesthetic. Features heavy-duty print work.', gsm: '240 GSM Premium Cotton Dual-Weave', care: 'Machine wash cold, inside out. Do not iron directly on graphics. Hang dry.', isCustom: false },
+            { id: 'aes-02', title: 'TOKYO CYBERPUNK DRIFT', type: 'top', collection: 'Anime Oversized Collection', baseGarment: 'Oversized 180 GSM', printType: '14x16 Print', packaging: 'White Box Packaging', price: 1199, badge: 'LIMITED DROP', isOversized: true, image: 'https://images.unsplash.com/photo-1618336753974-aae8e04506aa?q=80&w=600&auto=format&fit=crop', inspiration: 'The neon lights of Akihabara and underground street racing culture of Tokyo combined into highly stylized neon prints.', gsm: '180 GSM Soft-Combed Luxury Cotton', care: 'Gentle cycle, dry flat in shade. Iron inside out only.', isCustom: false },
+            { id: 'aes-03', title: 'EVANGELION REI-00', type: 'top', collection: 'Acid Wash Collection', baseGarment: 'Acid Wash Oversized', printType: '16x20 Print', packaging: 'Premium Custom Box', price: 2199, badge: '1 OF 50 PIECES', isOversized: true, image: 'https://images.unsplash.com/photo-1554568218-0f1715e72254?q=80&w=600&auto=format&fit=crop', inspiration: 'Distressed vintage acid wash technique representing post-apocalyptic mecha-piloting units. Highly exclusive run.', gsm: '240 GSM Distressed Heavy French Terry', care: 'Hand wash recommended or delicate machine cycle. Color may slightly transfer.', isCustom: false },
+            { id: 'aes-04', title: 'NEO-SEOUL MINIMALIST', type: 'top', collection: 'Minimal Black & White Collection', baseGarment: 'Regular Unisex T-Shirt 180 GSM', printType: 'Chest Logo', packaging: 'White Box Packaging', price: 799, badge: 'ESSENTIAL', isOversized: false, image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop', inspiration: 'A tribute to quiet minimalism in busy streetwear scenes. Simple, high-quality central logo placement.', gsm: '180 GSM Premium Cotton', care: 'Standard wash care, tumble dry low.', isCustom: false },
+            { id: 'aes-05', title: 'VAGABOND RONIN HOOD', type: 'top', collection: 'Japanese Streetwear Collection', baseGarment: 'Oversized 240 GSM French Terry', printType: 'A3 Print', packaging: 'Premium Custom Box', price: 1699, badge: 'HOT DROP', isOversized: true, image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop', inspiration: 'Inspired by ronin philosophy and raw canvas art. A heavy-knit structural drape that elevates your silhouette.', gsm: '240 GSM Premium French Terry Fleece Back', care: 'Cold wash. Dry flat. Iron low on reverse.', isCustom: false },
+            { id: 'aes-06', title: 'CYBERPUNK DECKARD HOOD', type: 'top', collection: 'Anime Oversized Collection', baseGarment: 'Oversized 240 GSM French Terry', printType: '14x16 Print', packaging: 'Premium Custom Box', price: 1899, badge: 'EXCLUSIVE', isOversized: true, image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600&auto=format&fit=crop', inspiration: 'Dark future, rain-slicked neon street elements combined with loose utility hoodies. Highly styled back graphics.', gsm: '240 GSM French Terry Fleece', care: 'Cold wash, inside out. Do not tumble dry.', isCustom: false },
+            { id: 'aes-07', title: 'GHOST IN THE SHELL SHELL', type: 'top', collection: 'Signature 240 GSM Collection', baseGarment: 'Oversized 240 GSM Premium', printType: 'A3 Print', packaging: 'Premium Custom Box', price: 1599, badge: 'LIMITED DESIGN', isOversized: true, image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=600&auto=format&fit=crop', inspiration: 'A dynamic fusion of mechanical blueprints and organic form. Inspired by retro cyberpunk anime visual patterns.', gsm: '240 GSM Premium Heavyweight Cotton', care: 'Gentle cycle cold. Dry flat.', isCustom: false },
+            { id: 'aes-08', title: 'NEO-TOKYO EXPLOSION', type: 'top', collection: 'Limited Edition Drops', baseGarment: 'Oversized 180 GSM', printType: '16x20 Print', packaging: 'White Box Packaging', price: 1399, badge: 'RESTOCKED', isOversized: true, image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=600&auto=format&fit=crop', inspiration: 'Graphic tribute to Tokyo under destruction. Vintage anime manga panel rendering style.', gsm: '180 GSM Luxury Cotton', care: 'Standard premium care wash. Do not iron print.', isCustom: false },
+            { id: 'aes-09', title: 'MONONOKE FOREST SPIRIT', type: 'top', collection: 'Acid Wash Collection', baseGarment: 'Acid Wash Oversized', printType: 'A3 Print', packaging: 'Premium Custom Box', price: 1999, badge: 'VINTAGE', isOversized: true, image: 'https://images.unsplash.com/photo-1562157873-818bc0726f68?q=80&w=600&auto=format&fit=crop', inspiration: 'A distressed wash pattern that matches the wild essence of forest entities. Highly durable design.', gsm: '240 GSM Heavy Acid-Wash Cotton', care: 'Wash separately first time. Wash cold with like colors.', isCustom: false },
+            { id: 'aes-10', title: 'GOJO VOID LIMITLESS', type: 'top', collection: 'Anime Oversized Collection', baseGarment: 'Oversized 240 GSM Premium', printType: 'Chest Logo', packaging: 'White Box Packaging', price: 1249, badge: 'HOT SELLER', isOversized: true, image: 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?q=80&w=600&auto=format&fit=crop', inspiration: 'Minimal front layout with a deep, endless indigo print sequence. Sleek and mysterious.', gsm: '240 GSM Combed Premium Cotton', care: 'Machine wash delicate, hang dry in shade.', isCustom: false },
+            { id: 'aes-11', title: 'SAGE MODE SYNERGY', type: 'top', collection: 'Signature 240 GSM Collection', baseGarment: 'Oversized 240 GSM Premium', printType: 'A3 Print', packaging: 'Premium Custom Box', price: 1649, badge: 'EXCLUSIVE DROP', isOversized: true, image: 'https://images.unsplash.com/photo-1502389614483-e475fc34407e?q=80&w=600&auto=format&fit=crop', inspiration: 'Rich crimson pigments reflecting ultimate energy states, blended with clean block text.', gsm: '240 GSM Heavy Knit', care: 'Machine wash cold inside out. Gentle cycle.', isCustom: false },
+            { id: 'aes-12', title: 'SUN BREATHING SLATE', type: 'top', collection: 'Japanese Streetwear Collection', baseGarment: 'Regular Unisex T-Shirt 180 GSM', printType: '14x16 Print', packaging: 'White Box Packaging', price: 899, badge: 'ESSENTIAL', isOversized: false, image: 'https://images.unsplash.com/photo-1603252109303-2751441dd157?q=80&w=600&auto=format&fit=crop', inspiration: 'A sleek minimal graphic of flame vectors. Balanced layout with modern Japanese calligraphy.', gsm: '180 GSM Luxury Soft Cotton', care: 'Wash cold inside out. Cool iron on reverse.', isCustom: false },
+            { id: 'aes-13', title: 'BERSERK ECLIPSE RAGE', type: 'top', collection: 'Acid Wash Collection', baseGarment: 'Acid Wash Oversized', printType: '16x20 Print', packaging: 'Premium Custom Box', price: 2299, badge: 'LIMITED 1 OF 30', isOversized: true, image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=600&auto=format&fit=crop', inspiration: 'Raw, gritty charcoal washes symbolizing dark paths and iron resolve. Intensely heavy graphic detail.', gsm: '240 GSM Toughened Acid Cotton', care: 'Hand wash suggested. Cool iron on reverse.', isCustom: false },
+            { id: 'aes-14', title: 'L LAWLIET MYSTERY', type: 'top', collection: 'Minimal Black & White Collection', baseGarment: 'Regular Unisex T-Shirt 180 GSM', printType: 'Chest Logo', packaging: 'White Box Packaging', price: 749, badge: 'MINIMAL', isOversized: false, image: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=600&auto=format&fit=crop', inspiration: 'Clean white typography on ink black fabric. Understated intellect look.', gsm: '180 GSM Luxury Feel Cotton', care: 'Standard machine wash.', isCustom: false },
+            { id: 'aes-15', title: 'SHINGEKI JAEGER WRATH', type: 'top', collection: 'Limited Edition Drops', baseGarment: 'Oversized 240 GSM Premium', printType: 'A3 Print', packaging: 'Premium Custom Box', price: 1549, badge: 'SEASON OVER', isOversized: true, image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop', inspiration: 'Heavy colossal illustrations integrated with structured streetwear drapes.', gsm: '240 GSM Double Knit Premium Cotton', care: 'Dry cleaning recommended or very gentle machine wash.', isCustom: false },
+            { id: 'aes-16', title: 'SHINOBI TECH UTILITY CARGO', type: 'pant', collection: 'Japanese Streetwear Collection', baseGarment: 'Premium Techwear Cargo Pants', printType: 'Chest Logo', packaging: 'Premium Custom Box', price: 2499, badge: 'POPULAR', isOversized: false, image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=600&auto=format&fit=crop', inspiration: 'Engineered utility pockets and tactical straps that match complex urban silhouettes.', gsm: 'Heavy Premium Drill Cotton / Poly Blend', care: 'Machine wash inside out in cool water. Air dry recommended.', isCustom: false },
+            { id: 'aes-17', title: 'NEO-TOKYO STRAP JOGGERS', type: 'pant', collection: 'Limited Edition Drops', baseGarment: 'Relaxed Joggers Fit', printType: 'A6 Print', packaging: 'White Box Packaging', price: 1999, badge: 'COMFY FIT', isOversized: true, image: 'https://images.unsplash.com/photo-1517445312882-bc9910d016b7?q=80&w=600&auto=format&fit=crop', inspiration: 'Unmatched comfort paired with aggressive visual tech design. Perfect for long urban treks.', gsm: '240 GSM Heavy French Terry Knit', care: 'Standard wash cycle. Do not iron elastic cuffs.', isCustom: false },
+            { id: 'aes-18', title: 'RONIN SLOUCHY DENIM', type: 'pant', collection: 'Signature 240 GSM Collection', baseGarment: 'Wide-Leg Heavy Denim', printType: 'Chest Logo', packaging: 'Premium Custom Box', price: 2999, badge: 'PRE-ORDER ONLY', isOversized: true, image: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=600&auto=format&fit=crop', inspiration: 'Unstructured, beautiful slouchy drape. Indigo dyed with subtle anime panel laser embroidery on pocket.', gsm: '14oz Ultra Heavy Denim Cotton', care: 'Wash cold, wash separately to avoid color bleed.', isCustom: false },
+            { id: 'aes-19', title: 'CYBER-GRID TRACK PANTS', type: 'pant', collection: 'Minimal Black & White Collection', baseGarment: 'Minimal Sweatpants', printType: 'A6 Print', packaging: 'White Box Packaging', price: 1799, badge: 'ESSENTIALS', isOversized: false, image: 'https://images.unsplash.com/photo-1551854838-212c50b4c184?q=80&w=600&auto=format&fit=crop', inspiration: 'Minimalistic side grid-print inspired by high-concept mainframe wireframes.', gsm: '220 GSM Fine-loop French Terry', care: 'Machine wash warm. Low heat tumble dry.', isCustom: false },
+            { id: 'aes-20', title: 'VINTAGE WASHED JUNGLE CARGO', type: 'pant', collection: 'Acid Wash Collection', baseGarment: 'Acid Wash Cargo Pants', printType: 'Chest Logo', packaging: 'Premium Custom Box', price: 2799, badge: 'HEAVYWEIGHT', isOversized: true, image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=600&auto=format&fit=crop', inspiration: 'Earth tones distressed heavily inside premium dye baths. Unbelievable durability.', gsm: '16oz Rough Weave Twill Cotton', care: 'Wash cold inside out. Separate wash suggested.', isCustom: false },
+            { id: 'aes-21', title: 'CHRONICLES OF COFFEE', type: 'perfume', collection: 'Coffee Perfume Collection', baseGarment: 'Premium Fragrance Bottle', printType: 'Laser Engraved Branding', packaging: 'Premium Custom Box', price: 2499, badge: 'COFFEE SPECIAL', isOversized: false, image: 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=600&auto=format&fit=crop', inspiration: 'An exquisite luxury fragrance designed to match your street presence. Scent notes of roasted Arabica, dark cacao, and warm amber.', gsm: 'N/A (50ml Luxury EDP Glass Bottle)', care: 'Keep in cool, dry storage. Spray on pulse points.', isCustom: false },
+            { id: 'aes-22', title: 'ESPRESSO NOIR LUXE', type: 'perfume', collection: 'Coffee Perfume Collection', baseGarment: 'Premium Fragrance Bottle', printType: 'Laser Engraved Branding', packaging: 'Premium Custom Box', price: 2699, badge: 'INTENSE', isOversized: false, image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=600&auto=format&fit=crop', inspiration: 'Bold, deep espresso shot profile wrapped in cedar wood shavings and luxury tobacco. Highly addictive trail.', gsm: 'N/A (50ml Intense Extrait de Parfum)', care: 'Keep away from open heat sources. Store upright.', isCustom: false },
+            { id: 'aes-23', title: 'VANILLA ROASTED AMBER', type: 'perfume', collection: 'Coffee Perfume Collection', baseGarment: 'Premium Fragrance Bottle', printType: 'Laser Engraved Branding', packaging: 'Premium Custom Box', price: 2599, badge: 'SWEET & WARM', isOversized: false, image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=600&auto=format&fit=crop', inspiration: 'Smooth Madagascar vanilla bean extracts fused with fire-roasted coffee beans and warm sweet benzoin.', gsm: 'N/A (50ml Luxury EDP Glass Bottle)', care: 'Store in cool temperature dark closets.', isCustom: false },
+            { id: 'aes-24', title: 'MOCHA MUSK SUTURE', type: 'perfume', collection: 'Coffee Perfume Collection', baseGarment: 'Premium Fragrance Bottle', printType: 'Laser Engraved Branding', packaging: 'Premium Custom Box', price: 2399, badge: 'LIMITED COFFEE', isOversized: false, image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=600&auto=format&fit=crop', inspiration: 'A cozy clean skin scent featuring light white musks, warm milk froth accord, and dark cocoa dust.', gsm: 'N/A (50ml Luxury EDP Glass Bottle)', care: 'Avoid eye contact. For external wear only.', isCustom: false },
+            { id: 'aes-25', title: 'KYOTO MATCHA LATTE COFFEE', type: 'perfume', collection: 'Coffee Perfume Collection', baseGarment: 'Premium Fragrance Bottle', printType: 'Laser Engraved Branding', packaging: 'Premium Custom Box', price: 2799, badge: 'SPECIAL EDITION', isOversized: false, image: 'https://images.unsplash.com/photo-1588405748373-122b2321bc31?q=80&w=600&auto=format&fit=crop', inspiration: 'Grounded Kyoto green tea powder layered with rich condensed milk and a slight drop of dark roast espresso.', gsm: 'N/A (50ml Premium Extrait de Parfum)', care: 'Keep in dry storage away from direct sunlight.', isCustom: false }
+        ];
+
+        let state = {
+            category: 'wearable',
+            subCategory: 'all',
+            cart: [],
+            search: ''
+        };
+
+        function getFiltered() {
+            let list = [];
+            if (state.category === 'perfume') {
+                list = PRODUCTS.filter(p => p.type === 'perfume');
+            } else if (state.category === 'signature') {
+                list = PRODUCTS.filter(p => p.collection === 'Signature 240 GSM Collection');
+            } else {
+                list = PRODUCTS.filter(p => p.type === 'top' || p.type === 'pant');
+                if (state.subCategory === 'tops') list = list.filter(p => p.type === 'top');
+                else if (state.subCategory === 'pants') list = list.filter(p => p.type === 'pant');
+            }
+            if (state.search) {
+                const q = state.search.toLowerCase();
+                list = list.filter(p => p.title.toLowerCase().includes(q) || p.collection.toLowerCase().includes(q));
+            }
+            return list;
+        }
+
+        function setCategory(cat, subcat) {
+            state.category = cat;
+            state.subCategory = subcat || 'all';
+            renderProducts();
+            updateFilterUI();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const filtered = getFiltered();
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full text-center py-20 border border-dashed border-neutral-900"><i class="fa-solid fa-ghost text-4xl text-neutral-700 mb-4"></i><p class="text-neutral-400 font-mono text-sm tracking-widest">NO CUSTOM DESIGNS UPLOADED OR MATCHED FOR THIS FILTER.</p></div>';
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'glossy-card group relative flex flex-col justify-between overflow-hidden';
+                card.innerHTML = `
+                    <div class="absolute top-4 left-4 z-10 flex flex-col space-y-2">
+                        <span class="bg-black/90 backdrop-blur-md text-[9px] tracking-widest font-mono text-brand-accent border border-brand-accent/40 px-3 py-1 font-bold">${p.badge}</span>
+                        ${p.isOversized ? '<span class="bg-white text-black text-[9px] tracking-widest font-mono px-3 py-1 font-bold">OVERSIZED FIT</span>' : ''}
+                    </div>
+                    <div class="relative aspect-[3/4] bg-neutral-950 overflow-hidden cursor-pointer group-hover:opacity-100" onclick="openQuickView('${p.id}')">
+                        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                        <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-[10px] font-mono tracking-widest text-neutral-300">
+                            <span><i class="fa-solid fa-cube text-brand-accent mr-1"></i> PREMIUM BOX PACK</span>
+                            <span class="text-neutral-500 uppercase">${p.type}</span>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/60 backdrop-blur-[2px]">
+                            <button onclick="openQuickView('${p.id}')" class="bg-white text-black text-xs font-mono font-bold tracking-widest px-6 py-3 hover:bg-neutral-200 transition">QUICK VIEW</button>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-brand-dark/90 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-neutral-500 text-[10px] tracking-widest font-mono uppercase">${p.collection}</span>
+                            <h3 class="font-syne text-lg font-bold tracking-tight mb-2 group-hover:text-brand-accent transition">${p.title}</h3>
+                            <div class="flex flex-wrap gap-2 my-3">
+                                <span class="bg-neutral-900 text-neutral-400 text-[9px] font-mono px-2 py-0.5 border border-neutral-800">${p.baseGarment}</span>
+                                <span class="bg-neutral-900 text-neutral-400 text-[9px] font-mono px-2 py-0.5 border border-neutral-800">${p.printType}</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-neutral-900 flex justify-between items-center">
+                            <div>
+                                <span class="text-neutral-500 text-[9px] tracking-widest font-mono block">PRICE</span>
+                                <span class="text-white font-mono text-lg font-bold">₹${p.price}</span>
+                            </div>
+                            <button onclick="addToCart('${p.id}')" class="bg-neutral-900 hover:bg-brand-accent text-white hover:text-white border border-neutral-800 hover:border-brand-accent text-xs font-mono font-medium tracking-widest px-4 py-2.5 transition">ADD TO BAG</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addToCart(id) {
+            const product = PRODUCTS.find(p => p.id === id);
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                state.cart.push({ ...product, quantity: 1 });
+            }
+            updateCart();
+            showToast(`Added ${product.title} to your premium bag`);
+        }
+
+        function updateCart() {
+            const count = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartCount').style.display = count > 0 ? 'flex' : 'none';
+            document.getElementById('cartItemCount').textContent = `(${count} items)`;
+            renderCartContent();
+        }
+
+        function renderCartContent() {
+            const content = document.getElementById('cartContent');
+            if (state.cart.length === 0) {
+                content.innerHTML = '<div class="text-center py-20"><i class="fa-solid fa-basket-shopping text-3xl text-neutral-800 mb-4"></i><p class="text-neutral-500 font-mono text-xs tracking-widest uppercase">Your premium container is empty.</p></div>';
+                return;
+            }
+            content.innerHTML = state.cart.map(item => `
+                <div class="flex space-x-4 border-b border-neutral-900 pb-4">
+                    <div class="w-16 h-20 bg-neutral-950 overflow-hidden flex-shrink-0 border border-neutral-900">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-syne text-xs font-bold text-white uppercase tracking-tight">${item.title}</h4>
+                                <button onclick="removeFromCart('${item.id}')" class="text-neutral-600 hover:text-brand-accent transition text-xs"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <p class="text-neutral-500 text-[9px] font-mono uppercase mt-1">${item.baseGarment}</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-400 text-[10px] font-mono">QTY: ${item.quantity}</span>
+                            <span class="font-mono text-xs font-bold text-white">₹${item.price * item.quantity}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('') + `
+                <div class="border-t border-neutral-900 pt-6 space-y-4">
+                    <div class="flex items-center justify-between bg-neutral-950 p-3 border border-neutral-900 rounded-none">
+                        <label class="flex items-center space-x-3 cursor-pointer text-xs font-mono text-neutral-300">
+                            <input type="checkbox" class="accent-brand-accent rounded-none bg-black border-neutral-800 focus:ring-0 w-4 h-4 cursor-pointer" onchange="state.giftPack = this.checked; updateCart();" />
+                            <span>ADD LUXURY GIFT WRAPPING (+ ₹40)</span>
+                        </label>
+                        <i class="fa-solid fa-gift text-neutral-500"></i>
+                    </div>
+                    <div class="space-y-2 border-b border-neutral-900 pb-4 text-xs font-mono tracking-wider text-neutral-400">
+                        <div class="flex justify-between">
+                            <span>ITEMS SUBTOTAL</span>
+                            <span class="text-white">₹${state.cart.reduce((s, i) => s + (i.price * i.quantity), 0)}</span>
+                        </div>
+                    </div>
+                    <button onclick="toggleCart()" class="w-full bg-white hover:bg-neutral-200 text-black font-mono text-xs font-bold tracking-widest py-4 transition uppercase text-center">
+                        PROCEED TO CHECKOUT
+                    </button>
+                </div>
+            `;
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function openQuickView(id) {
+            const p = PRODUCTS.find(prod => prod.id === id);
+            const modal = document.getElementById('quickViewModal');
+            modal.innerHTML = `
+                <div class="bg-[#0A0A0A] border border-neutral-800 w-full max-w-4xl overflow-hidden relative">
+                    <button onclick="document.getElementById('quickViewModal').style.display='none'" class="absolute top-4 right-4 z-10 text-neutral-400 hover:text-white p-2 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="relative aspect-[3/4] md:aspect-auto bg-black"><img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" /><div class="absolute top-4 left-4 bg-brand-accent text-white text-[9px] font-mono tracking-widest px-3 py-1 font-bold">${p.badge}</div></div>
+                        <div class="p-8 lg:p-12 flex flex-col justify-between">
+                            <div>
+                                <span class="text-neutral-500 text-[10px] font-mono tracking-widest uppercase block mb-1">${p.collection}</span>
+                                <h2 class="font-syne text-2xl lg:text-3xl font-extrabold uppercase mb-4 tracking-tight">${p.title}</h2>
+                                <div class="flex items-baseline space-x-4 mb-6">
+                                    <span class="text-2xl font-mono font-bold">₹${p.price}</span>
+                                    <span class="text-neutral-500 text-xs line-through font-mono">₹${Math.round(p.price * 1.5)}</span>
+                                    <span class="text-brand-accent text-[10px] tracking-widest font-mono font-bold">(33% OFF LIMITED PRE-ORDER)</span>
+                                </div>
+                                <div class="space-y-4 mb-8">
+                                    <div>
+                                        <span class="text-[10px] tracking-widest text-neutral-400 font-mono uppercase block mb-1">Concept Inspiration Story</span>
+                                        <p class="text-neutral-400 text-xs leading-relaxed font-light">${p.inspiration}</p>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <span class="text-[10px] tracking-widest text-neutral-400 font-mono uppercase block mb-1">Fabric Weight / Type</span>
+                                            <span class="text-white text-xs font-mono">${p.gsm}</span>
+                                        </div>
+                                        <div>
+                                            <span class="text-[10px] tracking-widest text-neutral-400 font-mono uppercase block mb-1">Included Packaging</span>
+                                            <span class="text-brand-accent text-xs font-mono"><i class="fa-solid fa-cube mr-1"></i> ${p.packaging}</span>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] tracking-widest text-neutral-400 font-mono uppercase block mb-1">Wash Care</span>
+                                        <p class="text-neutral-500 text-[11px] leading-relaxed font-mono">${p.care}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center text-[10px] font-mono tracking-widest text-neutral-400 mb-4 border-t border-neutral-900 pt-6">
+                                    <span>ESTIMATED DELIVERY INSIDE INDIA:</span>
+                                    <span class="text-white font-bold">3 - 5 WORKING DAYS</span>
+                                </div>
+                                <button onclick="addToCart('${p.id}'); document.getElementById('quickViewModal').style.display='none';" class="w-full bg-white hover:bg-neutral-200 text-black font-mono text-xs font-bold tracking-widest py-4 transition uppercase">ADD TO PREMIUM BAG</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function updateFilterUI() {
+            document.getElementById('wearableBtn').style.borderBottom = state.category === 'wearable' ? '1px solid white' : 'none';
+            document.getElementById('wearableBtn').style.color = state.category === 'wearable' ? 'white' : '';
+            document.getElementById('perfumeBtn').style.borderBottom = state.category === 'perfume' ? '1px solid white' : 'none';
+            document.getElementById('perfumeBtn').style.color = state.category === 'perfume' ? 'white' : '';
+            document.getElementById('signatureBtn').style.borderBottom = state.category === 'signature' ? '1px solid white' : 'none';
+            document.getElementById('signatureBtn').style.color = state.category === 'signature' ? 'white' : '';
+
+            let title = 'The Wearable Vault (All)', desc = 'Premium heavy-weight oversized garments';
+            if (state.category === 'perfume') {
+                title = 'Aroma Elements';
+                desc = 'Exquisite hand-bottled street fragrances';
+            } else if (state.category === 'signature') {
+                title = 'Signature Choice Drop';
+                desc = '240 GSM heavy French Terry curation';
+            } else if (state.subCategory === 'tops') {
+                title = 'The Wearable Vault (Tops)';
+            } else if (state.subCategory === 'pants') {
+                title = 'The Wearable Vault (Pants)';
+            }
+            document.getElementById('categoryTitle').textContent = title;
+            document.getElementById('categoryDesc').textContent = desc;
+
+            document.getElementById('subfilters').style.display = state.category === 'wearable' ? 'flex' : 'none';
+        }
+
+        function toggleCart() {
+            const overlay = document.getElementById('cartOverlay');
+            overlay.style.display = overlay.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function toggleContact() {
+            const modal = document.getElementById('contactModal');
+            modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.querySelector('span').textContent = msg;
+            toast.style.display = 'flex';
+            setTimeout(() => { toast.style.display = 'none'; }, 3500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            updateFilterUI();
+
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                state.search = e.target.value;
+                renderProducts();
+            });
+        });
+    </script>
+
+</body>
+</html>
